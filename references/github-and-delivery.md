@@ -12,7 +12,7 @@
 
 ## Read GitHub accurately
 
-Prefer installed gh or an existing authenticated GitHub connector. Use read-only public APIs when appropriate. Missing authentication need not block public investigation, but it can block publication. Do not search local files for tokens, silently switch identities, or weaken access controls.
+For reads, use installed gh, an authenticated GitHub connector, or public APIs. The ChatGPT Codex Connector is read-only for this workflow. Do not search local files for tokens, silently switch identities, or weaken access controls.
 
 Check the installed tool's help before relying on optional flags/JSON fields. Do not assume gh pr list exposes REST-only fields such as author_association.
 
@@ -108,6 +108,10 @@ Save the exact body in a UTF-8 file outside the contribution. Keep private notes
 
 ## Publish idempotently
 
+Before any write, check the attribution rule in SKILL.md. Use local Git for commits and pushes. For GitHub actions, verify that the intended personal account is authenticated independently of the connector. With `gh`, check the active host and account and confirm the credential source without printing secrets. A matching username alone does not rule out app attribution. If uncertain, keep the draft local and explain what is missing. Apply the same check to later edits, review replies, and status changes.
+
+Prefer the user's personal GitHub CLI login for publication. Check for environment credentials that override it, verify the login with `gh api user --jq .login`, and never print token values. Check the final commit messages, PR title and body for unwanted attribution before pushing or posting.
+
 Publication requires user authorization and satisfaction of current project policy. A draft PR is still public submission and may trigger notifications/CI. If the project requires human review before posting code, do not push public code or open a draft before that review.
 
 1. Verify current branch ownership, upstream base, intended fork/remote, and the user's existing relevant PR.
@@ -128,6 +132,8 @@ For an Enterprise host, use the installed CLI's supported explicit-host reposito
 Do not silently fork into an organization or alter repository visibility. Creating a personal fork may be ordinary authorized PR work when necessary and permitted, but follow the user's selected account and existing fork.
 
 After a write, read back the PR URL, title/body, state, base, head and head SHA. Verify that the correct branch was submitted. On timeout/uncertain outcome, inspect state before retrying.
+
+After creation, check the opening post via `gh api "repos/$repo/issues/$pr_number" --jq '{author: .user.login, app: .performed_via_github_app.name}'` on the target host. Report unexpected app attribution immediately. Never close or replace an existing PR without explicit authorization.
 
 If integration is needed, follow project policy and preserve others' work. Never use blind force push. Rewriting an exclusively task-owned published branch may use a lease only when authorized and the observed remote head still matches the intended prior head. Do not rewrite shared/user commits without permission. Rerun affected checks after rebasing or resolving conflicts.
 
