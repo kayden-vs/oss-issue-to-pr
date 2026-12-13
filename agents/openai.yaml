@@ -1,0 +1,4 @@
+interface:
+  display_name: "OSS Issue to PR"
+  short_description: "Resolve GitHub issues with maintainer-quality PRs"
+  default_prompt: "Use $oss-issue-to-pr to resolve this GitHub issue end to end, verify the solution, and open a focused PR: <issue-url>"
